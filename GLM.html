@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GLM Çalışma Artifact</title>
+  <style>
+    :root{
+      --bg:#f7f4ef; --card:#fffaf3; --ink:#251f1c; --muted:#756b62;
+      --line:#e8dccd; --accent:#8a5a44; --accent2:#b98669; --soft:#efe3d3;
+      --good:#2f6f4e; --warn:#9b5d17; --bad:#9a3b3b; --code:#1f1b18;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;background:linear-gradient(180deg,#fbf8f3 0%,var(--bg) 100%);color:var(--ink);}
+    header{padding:34px 22px 18px;max-width:1180px;margin:auto;}
+    .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:800}
+    h1{margin:.35rem 0 .5rem;font-size:clamp(30px,5vw,56px);line-height:1.02;letter-spacing:-.045em}
+    .lead{font-size:clamp(15px,2vw,19px);color:var(--muted);max-width:850px;line-height:1.55}
+    .layout{display:grid;grid-template-columns:260px 1fr;gap:20px;max-width:1180px;margin:0 auto;padding:14px 22px 60px}
+    nav{position:sticky;top:14px;align-self:start;background:rgba(255,250,243,.8);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:12px;box-shadow:0 10px 30px rgba(80,58,38,.08)}
+    nav a{display:block;color:var(--ink);text-decoration:none;padding:11px 12px;border-radius:14px;font-size:14px;font-weight:650}
+    nav a:hover{background:var(--soft);color:var(--accent)}
+    main{min-width:0}.section{background:rgba(255,250,243,.92);border:1px solid var(--line);border-radius:28px;padding:24px;margin-bottom:18px;box-shadow:0 15px 45px rgba(80,58,38,.07)}
+    h2{margin:0 0 14px;font-size:28px;letter-spacing:-.03em}.sub{color:var(--muted);line-height:1.55;margin-top:-4px}
+    .grid{display:grid;gap:14px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}.card h3{margin:0 0 8px;font-size:17px}.card p,.card li{color:var(--muted);line-height:1.45;font-size:14px}.tag{display:inline-flex;padding:5px 9px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:12px;font-weight:800;margin:3px 4px 3px 0}
+    table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:white}th,td{padding:12px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}th{background:var(--soft);color:#43352e}tr:last-child td{border-bottom:0}.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);color:#fff6ea;border-radius:14px;padding:13px;overflow:auto;font-size:13px;line-height:1.5;position:relative}.copy{float:right;margin-top:-6px;border:0;border-radius:999px;background:var(--accent2);color:white;padding:7px 10px;font-size:12px;cursor:pointer}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;min-height:120px}.step b{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;background:var(--accent);color:white;border-radius:50%;margin-bottom:8px}.step:after{content:"→";position:absolute;right:-12px;top:44%;font-size:22px;color:var(--accent2);font-weight:900}.step:last-child:after{display:none}.decision{display:grid;gap:10px}.decision button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-align:left;font-weight:750;color:var(--ink);cursor:pointer}.decision button:hover{background:var(--soft)}#answer{margin-top:12px;padding:16px;border-radius:18px;background:#fff;border:1px solid var(--line);min-height:96px;color:var(--muted);line-height:1.5}.pill-good{color:var(--good);font-weight:800}.pill-warn{color:var(--warn);font-weight:800}.pill-bad{color:var(--bad);font-weight:800}.mini{font-size:12px;color:var(--muted)}details{border:1px solid var(--line);border-radius:16px;background:white;padding:12px 14px}summary{cursor:pointer;font-weight:800;color:var(--accent)}@media(max-width:880px){.layout{grid-template-columns:1fr}nav{position:relative;top:0}.grid.two,.grid.three,.flow{grid-template-columns:1fr}.step:after{display:none}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">GLM Teknik Çalışma Artifact</div>
+  <h1>Genelleştirilmiş Lineer Modeller için hızlı karar rehberi</h1>
+  <p class="lead">PDF içeriği; model seçimi, varsayım testleri, yayılım problemleri, Beta/Gamma/Lojistik modeller ve R fonksiyonları açısından düzenlenmiş, daha kullanılabilir bir çalışma ekranına çevrildi.</p>
+</header>
+<div class="layout">
+<nav>
+  <a href="#temel">1. Temel Mantık</a>
+  <a href="#sira">2. İşlem Sırası</a>
+  <a href="#varsayim">3. Varsayım Testleri</a>
+  <a href="#sayma">4. Sayma Verileri</a>
+  <a href="#surekli">5. Beta & Gamma</a>
+  <a href="#lojistik">6. Lojistik</a>
+  <a href="#karar">7. Model Seçici</a>
+  <a href="#kod">8. R Kod Şablonları</a>
+  <a href="#master">9. Master Tablo</a>
+</nav>
+<main>
+<section class="section" id="temel">
+  <h2>1. GLM temel mantığı</h2>
+  <p class="sub">Lineer modelde klasik varsayımlar güçlüdür; GLM’de bağımlı değişken normal dağılmak zorunda değildir ama üstel dağılım ailesinden gelmelidir.</p>
+  <div class="grid two">
+    <div class="card"><h3>Klasik lineer model varsayımları</h3><span class="tag">Normallik</span><span class="tag">Sabit varyans</span><span class="tag">Bağımsızlık</span><span class="tag">Doğrusallık</span><p>Normal dağılıma yakın sürekli veride <b>lm()</b> mantıklıdır.</p></div>
+    <div class="card"><h3>GLM neyi değiştirir?</h3><p>Bağımlı değişken Poisson, Binom, Gamma, Inverse Gaussian gibi dağılımlardan gelebilir. Katsayılar log-olabilirliği maksimize eden iteratif algoritmalarla tahmin edilir.</p></div>
+  </div>
+</section>
+<section class="section" id="sira">
+  <h2>2. Analizde işlem sırası</h2>
+  <div class="flow">
+    <div class="step"><b>1</b><h3>Fonksiyonu kur</h3><p>Veri tipine göre <code>lm</code>, <code>glm</code>, <code>gamlss</code>, <code>betareg</code> vb.</p></div>
+    <div class="step"><b>2</b><h3>İstatistikleri al</h3><p><code>summary()</code> ile katsayı, yön ve anlamlılık kontrolü.</p></div>
+    <div class="step"><b>3</b><h3>Model karşılaştır</h3><p>Uygunsa log-olabilirlik / LR test: p &lt; 0.05 beklenir.</p></div>
+    <div class="step"><b>4</b><h3>Değişken seç</h3><p>AIC, BIC, CAIC vb. En düşük değer en iyi adaydır.</p></div>
+  </div>
+  <br>
+  <table><thead><tr><th>Kriter</th><th>Ceza</th><th>Yorum</th></tr></thead><tbody>
+    <tr><td>AIC</td><td>+ 2k</td><td>Standart, daha esnek.</td></tr><tr><td>BIC</td><td>+ k ln(n)</td><td>Örneklem büyüdükçe daha seçici.</td></tr><tr><td>HQIC</td><td>+ 2k ln(ln(n))</td><td>Tutarlı kriter.</td></tr><tr><td>CAIC</td><td>+ k(ln(n)+1)</td><td>Daha ağır ceza.</td></tr><tr><td>KIC</td><td>+ 3k</td><td>Orta ceza.</td></tr><tr><td>AICu</td><td>+ 4k</td><td>Ağır ceza.</td></tr>
+  </tbody></table>
+</section>
+<section class="section" id="varsayim">
+  <h2>3. Normal lineer regresyon ve varsayım testleri</h2>
+  <table><thead><tr><th>Varsayım</th><th>R fonksiyonu</th><th>H0 ve yorum</th></tr></thead><tbody>
+    <tr><td>Normallik</td><td><code>shapiro.test()</code></td><td>H0: Veriler normal dağılır. p ≥ 0.05 idealdir.</td></tr>
+    <tr><td>Ardışık bağımsızlık</td><td><code>lmtest::dwtest()</code></td><td>H0: Bağımlılık yoktur. p ≥ 0.05 idealdir.</td></tr>
+    <tr><td>Değişen varyans</td><td><code>whitestrap::white_test()</code></td><td>H0: Varyans sabittir. p &lt; 0.05 ise sorun.</td></tr>
+    <tr><td>Çoklu bağlantı</td><td><code>car::vif()</code></td><td>VIF &gt; 10 ise multicollinearity şüphesi.</td></tr>
+    <tr><td>Uyum iyiliği</td><td><code>pchisq()</code></td><td>H0: Model iyi uyum sağlar. p ≥ 0.05 iyi.</td></tr>
+  </tbody></table>
+</section>
+<section class="section" id="sayma">
+  <h2>4. Sayma verileri: Poisson ve varyasyonları</h2>
+  <div class="grid three">
+    <div class="card"><h3>Poisson</h3><p><b>Ne zaman?</b> Tam sayı count veri. Temel kabul: Var = Mean.</p><p><code>glm(family="poisson")</code></p></div>
+    <div class="card"><h3>Aşırı yayılım</h3><p><b>Var &gt; Mean.</b> Kontrol: <code>performance::check_overdispersion()</code>. Çözüm: <code>MASS::glm.nb()</code>.</p></div>
+    <div class="card"><h3>Az yayılım</h3><p><b>Var &lt; Mean.</b> Kontrol: <code>AER::dispersiontest()</code>. Çözüm: Double Poisson / <code>gamlss::DPO</code>.</p></div>
+  </div><br>
+  <details><summary>Kritik özel durumlar</summary><p><b>ZIP</b>: Çok fazla sıfır varsa. <code>gamlss(family="ZIP")</code> + <code>stepGAIC()</code>.</p><p><b>CMP</b>: Az/çok yayılımı esnek modellemek için <code>COMPoissonReg::glm.cmp()</code>. Bu modelde <code>stepAIC</code>, <code>stepGAIC</code> ve <code>lrtest()</code> çalışmaz; manuel karşılaştırma gerekir.</p></details>
+</section>
+<section class="section" id="surekli">
+  <h2>5. Sürekli ve sınırlı veri: Beta & Gamma</h2>
+  <div class="grid two">
+    <div class="card"><h3>Beta regresyon</h3><p>Bağımlı değişken <b>(0,1)</b> açık aralığında ise uygundur. Oran/yüzde tipi veri için kullanılır.</p><p><code>betareg::betareg()</code> + <code>stepbeta::stepBeta()</code></p><p class="mini">0 veya 1 varsa klasik beta uygun değildir; BEINF0/BEINF1/BEINF gibi zero-one inflated beta aileleri gerekir.</p></div>
+    <div class="card"><h3>Gamma regresyon</h3><p>Pozitif, sürekli ve sağa çarpık verilerde kullanılır.</p><p><code>glm(family="Gamma")</code> + <code>MASS::stepAIC()</code></p></div>
+  </div>
+</section>
+<section class="section" id="lojistik">
+  <h2>6. Kategorik veri modelleri</h2>
+  <div class="grid two">
+    <div class="card"><h3>İkili lojistik</h3><p>0/1, Var/Yok gibi ikili sonuçlarda:</p><p><code>glm(family="binomial")</code></p><p>Boş-dolu model karşılaştırması için <code>lmtest::lrtest()</code> kullanılabilir.</p></div>
+    <div class="card"><h3>Sıralı lojistik</h3><p>Düşük &lt; Orta &lt; Yüksek gibi sıralı kategorilerde:</p><p><code>ordinal::clm()</code></p><p><b>Not:</b> Model karşılaştırmasında <code>lrtest()</code> yerine <code>anova()</code> tercih edilir.</p></div>
+  </div>
+</section>
+<section class="section" id="karar">
+  <h2>7. Mini model seçici</h2>
+  <p class="sub">Veri tipini seç; hangi modelden başlayacağını hızlı gör.</p>
+  <div class="decision">
+    <button onclick="pick('normal')">Sürekli ve yaklaşık normal</button>
+    <button onclick="pick('count')">Sayma verisi / tam sayı adet</button>
+    <button onclick="pick('ratio')">0 ile 1 arasında oran/yüzde</button>
+    <button onclick="pick('positive')">Pozitif, sağa çarpık sürekli veri</button>
+    <button onclick="pick('binary')">0/1 veya Var/Yok</button>
+    <button onclick="pick('ordinal')">Sıralı kategori: Düşük-Orta-Yüksek</button>
+  </div>
+  <div id="answer">Bir seçenek seçince öneri burada görünecek.</div>
+</section>
+<section class="section" id="kod">
+  <h2>8. R kod şablonları</h2>
+  <p class="sub">Direkt kopyalanabilir kısa şablonlar.</p>
+  <h3>Poisson + LR test + uyum iyiliği + AIC</h3><button class="copy" onclick="copyCode('c1')">Kopyala</button><pre class="code" id="c1">library(lmtest)
+library(MASS)
+
+mod0 <- glm(y ~ 1, family = "poisson", data = df)
+mod1 <- glm(y ~ x1 + x2 + x3, family = "poisson", data = df)
+
+summary(mod1)
+lrtest(mod0, mod1)
+
+pchisq(mod1$deviance, df = mod1$df.residual, lower.tail = FALSE)
+mod_aic <- stepAIC(mod1, k = 2)
+summary(mod_aic)</pre>
+  <h3>Negatif binom — overdispersion varsa</h3><button class="copy" onclick="copyCode('c2')">Kopyala</button><pre class="code" id="c2">library(MASS)
+library(performance)
+
+mod_pois <- glm(y ~ x1 + x2 + x3, family = "poisson", data = df)
+check_overdispersion(mod_pois)
+
+mod_nb <- glm.nb(y ~ x1 + x2 + x3, data = df)
+summary(mod_nb)
+stepAIC(mod_nb)</pre>
+  <h3>Beta regresyon</h3><button class="copy" onclick="copyCode('c3')">Kopyala</button><pre class="code" id="c3">library(betareg)
+
+# y kesinlikle 0 ve 1 hariç, yani (0,1) aralığında olmalı
+mod_beta <- betareg(y ~ x1 + x2 + x3, data = df)
+summary(mod_beta)</pre>
+  <h3>İkili lojistik</h3><button class="copy" onclick="copyCode('c4')">Kopyala</button><pre class="code" id="c4">library(lmtest)
+library(MASS)
+
+mod0 <- glm(y ~ 1, family = "binomial", data = df)
+mod1 <- glm(y ~ x1 + x2 + x3, family = "binomial", data = df)
+
+summary(mod1)
+lrtest(mod0, mod1)
+stepAIC(mod1)</pre>
+</section>
+<section class="section" id="master">
+  <h2>9. Master referans tablosu</h2>
+  <table><thead><tr><th>Model / analiz</th><th>Paket</th><th>Temel fonksiyon</th><th>Seçim</th></tr></thead><tbody>
+    <tr><td>Normal regresyon</td><td>Temel R</td><td><code>lm()</code></td><td><code>MASS::stepAIC()</code></td></tr>
+    <tr><td>Poisson</td><td>Temel R</td><td><code>glm(family="poisson")</code></td><td><code>MASS::stepAIC()</code></td></tr>
+    <tr><td>Negatif binom</td><td>MASS</td><td><code>glm.nb()</code></td><td><code>MASS::stepAIC()</code></td></tr>
+    <tr><td>Double Poisson</td><td>gamlss</td><td><code>gamlss(family="DPO")</code></td><td><code>stepGAIC()</code></td></tr>
+    <tr><td>CMP</td><td>COMPoissonReg</td><td><code>glm.cmp()</code></td><td>Manuel</td></tr>
+    <tr><td>ZIP</td><td>gamlss</td><td><code>gamlss(family="ZIP")</code></td><td><code>stepGAIC()</code></td></tr>
+    <tr><td>Beta</td><td>betareg</td><td><code>betareg()</code></td><td><code>stepbeta::stepBeta()</code></td></tr>
+    <tr><td>Zero-one inflated beta</td><td>gamlss</td><td><code>gamlss(family="BEINF")</code></td><td><code>stepGAIC()</code></td></tr>
+    <tr><td>Gamma</td><td>Temel R / MASS</td><td><code>glm(family="Gamma")</code></td><td><code>MASS::stepAIC()</code></td></tr>
+    <tr><td>İkili lojistik</td><td>Temel R / MASS</td><td><code>glm(family="binomial")</code></td><td><code>MASS::stepAIC()</code></td></tr>
+    <tr><td>Sıralı lojistik</td><td>ordinal</td><td><code>clm()</code></td><td><code>anova()</code> ile karşılaştır</td></tr>
+  </tbody></table>
+</section>
+</main></div>
+<script>
+function pick(x){
+ const data={
+  normal:['Normal lineer regresyon','lm(y ~ x1 + x2, data=df)','Varsayımları Shapiro, Durbin-Watson, White test ve VIF ile kontrol et.'],
+  count:['Önce Poisson regresyon','glm(y ~ x1 + x2, family="poisson", data=df)','Sonra yayılım kontrolü yap. Overdispersion varsa Negatif Binom; underdispersion varsa Double Poisson düşün.'],
+  ratio:['Beta regresyon','betareg(y ~ x1 + x2, data=df)','y yalnızca (0,1) aralığında olmalı. 0/1 varsa BEINF0, BEINF1 veya BEINF kullan.'],
+  positive:['Gamma regresyon','glm(y ~ x1 + x2, family="Gamma", data=df)','Pozitif ve sağa çarpık sürekli veri için iyi başlangıç.'],
+  binary:['İkili lojistik regresyon','glm(y ~ x1 + x2, family="binomial", data=df)','Boş-dolu model için lrtest kullanılabilir.'],
+  ordinal:['Sıralı lojistik regresyon','ordinal::clm(y ~ x1 + x2, data=df)','Model karşılaştırmasında lrtest yerine anova kullan.']
+ };
+ const d=data[x]; document.getElementById('answer').innerHTML='<h3>'+d[0]+'</h3><p><code>'+d[1]+'</code></p><p>'+d[2]+'</p>';
+}
+function copyCode(id){navigator.clipboard.writeText(document.getElementById(id).innerText)}
+</script>
+</body></html>
